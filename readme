@@ -1,0 +1,156 @@
+Coders of Bangalore – Instagram Data Parser & Analyzer
+📌 Project Overview
+
+This project reads raw Instagram profile data from a text file (finaldata.txt), parses it into structured format, converts it into JSON, and performs basic analytics such as:
+
+🔝 Finding profile with maximum posts
+
+👥 Finding profile with maximum followers
+
+➕ Finding profile following the most accounts
+
+🗂 Counting total page categories
+
+This project demonstrates:
+
+File handling
+
+String parsing
+
+Data cleaning
+
+JSON conversion
+
+Basic data analytics using Python
+
+📂 Dataset Format
+
+Each profile in finaldata.txt is separated by a blank line.
+
+Example format:
+
+username
+420 posts
+9,800 followers
+310 following
+Name
+Category
+Bio line 1
+Bio line 2
+...
+⚙️ How It Works
+1️⃣ Read the file
+with open("finaldata.txt", encoding='utf-8') as f:
+    data = f.read()
+2️⃣ Split profiles into chunks
+
+Profiles are separated using:
+
+chunks = data.split('\n\n')
+3️⃣ Parse Each Profile
+
+The function parse_chunk() extracts:
+
+Username
+
+Number of posts
+
+Number of followers (supports K and M values)
+
+Number of following
+
+Name
+
+Page category
+
+Bio
+
+It also:
+
+Removes commas from numbers
+
+Converts K → ×1000
+
+Converts M → ×1,000,000
+
+Converts all numeric values into integers
+
+4️⃣ Convert to JSON
+
+Parsed data is saved as:
+
+data.json
+
+Using:
+
+json.dumps(all_chunks, indent=4)
+5️⃣ Analytics Performed
+
+✔ Profile with maximum posts
+✔ Profile with maximum followers
+✔ Profile following the most accounts
+✔ Total number of unique categories
+
+Efficient method used:
+
+max(all_chunks, key=lambda x: x["no_of_posts"])
+📈 Output Example
+Max Posts: startuphub_blr
+Max Followers: _anujsinghal
+Max Following: bangalore_tech_bro
+There are 12 categories
+🛠 Technologies Used
+
+Python 3
+
+JSON module
+
+File handling
+
+Basic Data Processing
+
+📚 Concepts Practiced
+
+String manipulation
+
+Data cleaning
+
+Handling numeric suffixes (K, M)
+
+List comprehensions
+
+Lambda functions
+
+Basic data analysis
+
+🚀 How to Run
+
+Make sure finaldata.txt is in the same folder.
+
+Run:
+
+python main.py
+
+Output will:
+
+Print analytics in terminal
+
+Generate data.json
+
+🔮 Future Improvements
+
+Convert to Pandas DataFrame
+
+Add visualization (matplotlib / seaborn)
+
+Add Top 5 profiles report
+
+Calculate average followers per category
+
+Export analytics as CSV
+
+👨‍💻 Author
+
+Aryan Kumar
+B.Tech CSE Student
+Aspiring Data Scientist & Software Engineer
